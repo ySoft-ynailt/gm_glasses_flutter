@@ -2,8 +2,8 @@
 
 import 'dart:typed_data';
 
-import 'package:gm_glasses_flutter/gm/gm.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:gm_glasses_ble/gm_glasses_ble.dart';
+import 'package:test/test.dart';
 
 import 'wire_vectors.dart';
 
@@ -36,9 +36,8 @@ void main() {
         final bytes = hex(entry.value.$2);
         final packet = decodeFrames([bytes]);
         // Checksum, logical length and header consistency are verified by the
-        // reassembler; the TLV stream must parse without error (payload-less
-        // commands such as heartbeat legitimately carry zero TLVs).
-        expect(() => packet.tlvs, returnsNormally);
+        // reassembler; the TLV stream must parse without error.
+        expect(packet.tlvs, isNotEmpty);
         expect(packet.eventId, 1);
         // Round trip: re-encoding must reproduce the published bytes exactly.
         expect(toHex(packet.toBytes()), toHex(bytes));

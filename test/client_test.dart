@@ -3,8 +3,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:gm_glasses_flutter/gm/gm.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:gm_glasses_ble/gm_glasses_ble.dart';
+import 'package:test/test.dart';
 
 /// A tiny fake pair of glasses: answers system commands with STATUS 0,
 /// plugin deliveries with a plugin ack, device info with JSON, and echoes
@@ -132,10 +132,8 @@ void main() {
     final t = fakeGlasses(silent: true);
     final c = GmClient(t, requestTimeout: const Duration(seconds: 5));
     final f = c.heartbeat();
-    // Attach the expectation before the link drops so the error is observed.
-    final expectation = expectLater(f, throwsA(isA<GmTransportException>()));
     await t.close();
-    await expectation;
+    await expectLater(f, throwsA(isA<GmTransportException>()));
   });
 
   test('empty packet is flow control, not the final ack', () async {
