@@ -7,4 +7,5 @@
 - Recording-transport control bytes and legacy/compact Opus stream parser.
 - `GmClient` with event-ID correlation, timeouts, flow-control handling and uplink stream.
 - `flutter_blue_plus` transport and FlutterFlow custom actions.
-- 56 golden vectors from `WIRE_EXAMPLES.md` covered by tests.
+- 56 golden vectors from `WIRE_EXAMPLES.md` covered by tests (81 tests).
+- First pub.dev release: homepage, repository, topics; `flutterflow/` kept on GitHub only.

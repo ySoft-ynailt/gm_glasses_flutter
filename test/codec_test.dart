@@ -36,8 +36,10 @@ void main() {
         final bytes = hex(entry.value.$2);
         final packet = decodeFrames([bytes]);
         // Checksum, logical length and header consistency are verified by the
-        // reassembler; the TLV stream must parse without error.
-        expect(packet.tlvs, isNotEmpty);
+        // reassembler; the TLV stream must parse without error. Commands with
+        // no parameters (heartbeat, device info, stop...) are a bare 9-byte
+        // frame and legitimately carry no TLVs.
+        if (bytes.length > 9) expect(packet.tlvs, isNotEmpty);
         expect(packet.eventId, 1);
         // Round trip: re-encoding must reproduce the published bytes exactly.
         expect(toHex(packet.toBytes()), toHex(bytes));

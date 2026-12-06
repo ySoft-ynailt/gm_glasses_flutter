@@ -1,5 +1,9 @@
 # gm_glasses_ble
 
+Built and maintained by [Ycommy](https://ycommy.com/en/solutions/smart-glasses-ble-app-development),
+a software company in Dublin, Ireland, that builds companion apps for smart
+glasses and Bluetooth LE devices.
+
 A pure-Dart client for the **MemoMind GM glasses Bluetooth business
 protocol**, written by the Ycommy team from the public specification in
 [memomind-open/plugin-open-platform](https://github.com/memomind-open/plugin-open-platform)
@@ -75,7 +79,11 @@ INT8 — the protocol has two independent tables and they are easy to confuse).
 
 ## FlutterFlow
 
-1. Add `flutter_blue_plus` and this package (git dependency) in
+The `flutterflow/` folder lives in the
+[GitHub repository](https://github.com/ySoft-ynailt/gm_glasses_flutter) and is
+not part of the pub.dev package, because it depends on `flutter_blue_plus`.
+
+1. Add `flutter_blue_plus` and `gm_glasses_ble` in
    *Settings → Project dependencies*.
 2. Add `flutterflow/gm_ble_transport.dart` as a custom code file.
 3. Create one custom action per function in

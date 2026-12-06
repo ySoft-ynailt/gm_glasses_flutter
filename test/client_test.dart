@@ -131,9 +131,10 @@ void main() {
   test('disconnect fails pending requests', () async {
     final t = fakeGlasses(silent: true);
     final c = GmClient(t, requestTimeout: const Duration(seconds: 5));
-    final f = c.heartbeat();
+    // Attach the expectation before closing, or the error lands unhandled.
+    final check = expectLater(c.heartbeat(), throwsA(isA<GmTransportException>()));
     await t.close();
-    await expectLater(f, throwsA(isA<GmTransportException>()));
+    await check;
   });
 
   test('empty packet is flow control, not the final ack', () async {

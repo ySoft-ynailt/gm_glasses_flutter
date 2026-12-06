@@ -1,0 +1,7 @@
+# Fuori dal pacchetto pub.dev (restano su GitHub)
+flutterflow/
+tool/
+run_tests.command
+reddit_post_part1.md
+test_output.txt
+.DS_Store

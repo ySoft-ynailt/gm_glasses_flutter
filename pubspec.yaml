@@ -1,11 +1,12 @@
 name: gm_glasses_ble
 description: >-
-  Pure-Dart client for the MemoMind GM glasses Bluetooth business protocol
-  (GM framing, TLVs, HUD, media, teleprompter, notifications, audio control),
-  with a transport-agnostic core and FlutterFlow custom actions.
+  Pure-Dart client for the MemoMind GM smart glasses Bluetooth LE protocol:
+  GM framing, TLVs, HUD drawing, notifications, teleprompter, media and
+  audio control, with a transport-agnostic core. Built by Ycommy.
 version: 0.1.0
-repository: https://github.com/ycommy/gm_glasses_ble
-publish_to: none
+homepage: https://ycommy.com/en/solutions/smart-glasses-ble-app-development
+repository: https://github.com/ySoft-ynailt/gm_glasses_flutter
+issue_tracker: https://github.com/ySoft-ynailt/gm_glasses_flutter/issues
 
 environment:
   sdk: ^3.3.0
@@ -13,3 +14,10 @@ environment:
 dev_dependencies:
   lints: ^4.0.0
   test: ^1.25.0
+
+topics:
+  - bluetooth
+  - ble
+  - smart-glasses
+  - wearables
+  - protocol
